@@ -72,8 +72,11 @@ Uses `mongodb-memory-server` (downloads a MongoDB binary on first run) and cover
 _Add 1–2 screenshots or a short demo link here._
 
 ## AI development experience (Code0)
-_Fill this in with what you actually did. Example format for each item:_
 
-1. **Task:** … **How Code0 helped:** … **What I verified myself:** … **Outcome:** …
-2. …
-3. …
+I used the Code0 VS Code extension (connected through OpenRouter with a free model) while building and reviewing this project.
+
+### 1. Understanding the controller code
+- **Asked:** Explain `taskController.js` function by function.
+- **How it helped:** It walked through the `pick()` field whitelist, the regex escaping used in search, and the 404 handling in each CRUD function.
+- **What I verified:** I read the file myself and checked each explanation against the code. I found one inaccuracy: it said delete uses `pick()`, but delete has no request body, only the id from the URL.
+- **Outcome:** I understand how the API prevents mass-assignment and how search and filtering work.
