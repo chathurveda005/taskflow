@@ -69,14 +69,19 @@ Uses `mongodb-memory-server` (downloads a MongoDB binary on first run) and cover
 - No frontend automated tests (manual testing only)
 
 ## Screenshots
-_Add 1–2 screenshots or a short demo link here._
+![TaskFlow app](screenshots/app.png)
 
 ## AI development experience (Code0)
 
-I used the Code0 VS Code extension (connected through OpenRouter with a free model) while building and reviewing this project.
+I used the Code0 VS Code extension (connected through OpenRouter with a free model) to review, understand and test this project.
 
 ### 1. Understanding the controller code
 - **Asked:** Explain `taskController.js` function by function.
 - **How it helped:** It walked through the `pick()` field whitelist, the regex escaping used in search, and the 404 handling in each CRUD function.
 - **What I verified:** I read the file myself and checked each explanation against the code. I found one inaccuracy: it said delete uses `pick()`, but delete has no request body, only the id from the URL.
 - **Outcome:** I understand how the API prevents mass-assignment and how search and filtering work.
+### 2. Understanding error handling
+- **Asked:** Explain `errorHandler.js` and how it handles different error types.
+- **How it helped:** It explained how Mongoose validation errors, invalid ids, and malformed JSON become 400 responses, and unexpected errors become a generic 500.
+- **What I verified:** I opened `errorHandler.js` and checked each case against the code. I also noticed one unclear remark in its answer about "errors before route matching", because `notFound` is a normal 404 handler and not an error.
+- **Outcome:** I understand how errors flow from the controllers through `next(err)` to one central handler.
