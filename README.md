@@ -85,3 +85,13 @@ I used the Code0 VS Code extension (connected through OpenRouter with a free mod
 - **How it helped:** It explained how Mongoose validation errors, invalid ids, and malformed JSON become 400 responses, and unexpected errors become a generic 500.
 - **What I verified:** I opened `errorHandler.js` and checked each case against the code. I also noticed one unclear remark in its answer about "errors before route matching", because `notFound` is a normal 404 handler and not an error.
 - **Outcome:** I understand how errors flow from the controllers through `next(err)` to one central handler.
+### 3. Planning pagination for GET /api/tasks
+- **Asked:** How to add `page` and `limit` query params to `GET /api/tasks` (plan only, no file changes).
+- **How it helped:** It proposed changing only `getTasks`, with defaults (page 1, limit 10), a cap of 50, and a `(page - 1) * limit` skip formula.
+- **What I verified:** I reviewed the plan against my controller. The input handling is correct, but I noticed two gaps: it returns no total count, so a client cannot know how many pages exist, and my React frontend has no pagination controls, so applying it as-is would silently show only 10 tasks.
+- **Outcome:** I did not apply the change. I kept it as a documented future improvement, which is listed under known limitations, and would add `total`/`totalPages` to the response and a pager to the UI first.
+### 3. Planning pagination for GET /api/tasks
+- **Asked:** How to add `page` and `limit` query params to `GET /api/tasks` (plan only, no file changes).
+- **How it helped:** It proposed changing only `getTasks`, with defaults (page 1, limit 10), a cap of 50, and a `(page - 1) * limit` skip formula.
+- **What I verified:** I reviewed the plan against my controller. The input handling is correct, but I noticed two gaps: it returns no total count, so a client cannot know how many pages exist, and my React frontend has no pagination controls, so applying it as-is would silently show only 10 tasks.
+- **Outcome:** I did not apply the change. I kept it as a documented future improvement, which is listed under known limitations, and would add `total`/`totalPages` to the response and a pager to the UI first.
